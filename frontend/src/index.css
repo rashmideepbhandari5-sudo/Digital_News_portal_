@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+/* Tailwind v4 leaves buttons with the arrow cursor: show the hand on everything clickable. */
+@layer base {
+  button:not(:disabled),
+  [role="button"],
+  select,
+  summary,
+  input[type="file"],
+  input[type="checkbox"],
+  input[type="radio"] {
+    cursor: pointer;
+  }
+}
+
+@theme {
+  --color-ink: #0f172a;
+  --color-ink-soft: #475569;
+  --color-accent: #dc2626;
+  --color-accent-dark: #b91c1c;
+  --color-accent-soft: #fca5a5;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f8fafc;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  animation: ticker 45s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker {
+    animation: none;
+  }
+}
