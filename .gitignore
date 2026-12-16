@@ -139,6 +139,7 @@ dist
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+git-command.txt
 
 # Vite files
 vite.config.js.timestamp-*
