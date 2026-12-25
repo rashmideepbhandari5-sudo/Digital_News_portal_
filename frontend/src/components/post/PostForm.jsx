@@ -5,7 +5,8 @@ import { validatePost } from "../../lib/validators.js";
 import { readCoverFile } from "../../lib/image.js";
 import { Icon } from "../ui/icons.jsx";
 
-const FIELD = "w-full rounded-lg border bg-white px-4 py-2.5 text-base text-ink outline-none transition focus:ring-2 sm:text-sm";
+const FIELD =
+  "w-full rounded-lg border bg-white px-4 py-2.5 text-base text-ink outline-none transition focus:ring-2 sm:text-sm";
 
 function fieldClass(error) {
   return `${FIELD} ${error ? "border-red-500 focus:ring-red-100" : "border-slate-300 focus:border-ink focus:ring-slate-200"}`;
@@ -20,10 +21,23 @@ function FieldError({ id, message }) {
   );
 }
 
-const EMPTY = { author: "", title: "", category: "", summary: "", body: "", tags: "", image: "" };
+const EMPTY = {
+  author: "",
+  title: "",
+  category: "",
+  summary: "",
+  body: "",
+  tags: "",
+  image: "",
+};
 
 // Shared form for creating and editing a post. `onSubmit` returns { ok, error }.
-export default function PostForm({ initial, submitLabel, onSubmit, onDiscard }) {
+export default function PostForm({
+  initial,
+  submitLabel,
+  onSubmit,
+  onDiscard,
+}) {
   const [values, setValues] = useState(initial ?? EMPTY);
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
@@ -66,14 +80,23 @@ export default function PostForm({ initial, submitLabel, onSubmit, onDiscard }) 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-6">
       {errors.form && (
-        <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+        <p
+          role="alert"
+          className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700"
+        >
           {errors.form}
         </p>
       )}
 
       <div>
-        <label htmlFor="author" className="mb-1.5 block text-sm font-semibold text-ink">
-          Your name <span className="font-normal text-slate-400">(shown as the author)</span>
+        <label
+          htmlFor="author"
+          className="mb-1.5 block text-sm font-semibold text-ink"
+        >
+          Your name{" "}
+          <span className="font-normal text-slate-400">
+            (shown as the author)
+          </span>
         </label>
         <input
           id="author"
@@ -89,7 +112,10 @@ export default function PostForm({ initial, submitLabel, onSubmit, onDiscard }) 
       </div>
 
       <div>
-        <label htmlFor="title" className="mb-1.5 block text-sm font-semibold text-ink">
+        <label
+          htmlFor="title"
+          className="mb-1.5 block text-sm font-semibold text-ink"
+        >
           Headline
         </label>
         <input
@@ -105,7 +131,9 @@ export default function PostForm({ initial, submitLabel, onSubmit, onDiscard }) 
         />
         <div className="mt-1.5 flex justify-between gap-3 text-xs">
           <FieldError id="title-error" message={errors.title} />
-          <span className="ml-auto text-slate-400">{values.title.length}/120</span>
+          <span className="ml-auto text-slate-400">
+            {values.title.length}/120
+          </span>
         </div>
       </div>
 
@@ -132,7 +160,10 @@ export default function PostForm({ initial, submitLabel, onSubmit, onDiscard }) 
       </fieldset>
 
       <div>
-        <label htmlFor="summary" className="mb-1.5 block text-sm font-semibold text-ink">
+        <label
+          htmlFor="summary"
+          className="mb-1.5 block text-sm font-semibold text-ink"
+        >
           Summary
         </label>
         <textarea
@@ -148,12 +179,17 @@ export default function PostForm({ initial, submitLabel, onSubmit, onDiscard }) 
         />
         <div className="mt-1.5 flex justify-between gap-3 text-xs">
           <FieldError id="summary-error" message={errors.summary} />
-          <span className="ml-auto text-slate-400">{values.summary.length}/240</span>
+          <span className="ml-auto text-slate-400">
+            {values.summary.length}/240
+          </span>
         </div>
       </div>
 
       <div>
-        <label htmlFor="body" className="mb-1.5 block text-sm font-semibold text-ink">
+        <label
+          htmlFor="body"
+          className="mb-1.5 block text-sm font-semibold text-ink"
+        >
           Story
         </label>
         <textarea
@@ -169,18 +205,24 @@ export default function PostForm({ initial, submitLabel, onSubmit, onDiscard }) 
         <div className="mt-1.5 flex justify-between gap-3 text-xs">
           <FieldError id="body-error" message={errors.body} />
           <span className="ml-auto text-slate-400">
-            {words} words · about {Math.max(1, Math.round(words / 200))} min read
+            {words} words · about {Math.max(1, Math.round(words / 200))} min
+            read
           </span>
         </div>
       </div>
 
       <div>
         <span className="mb-1.5 block text-sm font-semibold text-ink">
-          Cover photo <span className="font-normal text-slate-400">(optional)</span>
+          Cover photo{" "}
+          <span className="font-normal text-slate-400">(optional)</span>
         </span>
         {values.image ? (
           <div className="relative overflow-hidden rounded-xl ring-1 ring-slate-200">
-            <img src={values.image} alt="Cover preview" className="aspect-[16/9] w-full object-cover" />
+            <img
+              src={values.image}
+              alt="Cover preview"
+              className="aspect-[16/9] w-full object-cover"
+            />
             <button
               type="button"
               onClick={() => setValues((prev) => ({ ...prev, image: "" }))}
@@ -197,17 +239,33 @@ export default function PostForm({ initial, submitLabel, onSubmit, onDiscard }) 
             <span className="grid h-11 w-11 place-items-center rounded-full bg-white text-ink shadow-sm">
               <Icon name="plus" size={20} />
             </span>
-            <span className="text-sm font-semibold text-ink">Click to upload a photo</span>
-            <span className="text-xs text-slate-500">JPG, PNG or WebP · up to 8 MB</span>
+            <span className="text-sm font-semibold text-ink">
+              Click to upload a photo
+            </span>
+            <span className="text-xs text-slate-500">
+              JPG, PNG or WebP · up to 8 MB
+            </span>
           </label>
         )}
-        <input id="image" type="file" accept="image/*" onChange={handleImage} className="sr-only" />
+        <input
+          id="image"
+          type="file"
+          accept="image/*"
+          onChange={handleImage}
+          className="sr-only"
+        />
         <FieldError id="image-error" message={errors.image} />
       </div>
 
       <div>
-        <label htmlFor="tags" className="mb-1.5 block text-sm font-semibold text-ink">
-          Tags <span className="font-normal text-slate-400">(optional, up to 5, comma separated)</span>
+        <label
+          htmlFor="tags"
+          className="mb-1.5 block text-sm font-semibold text-ink"
+        >
+          Tags{" "}
+          <span className="font-normal text-slate-400">
+            (optional, up to 5, comma separated)
+          </span>
         </label>
         <input
           id="tags"
@@ -221,10 +279,18 @@ export default function PostForm({ initial, submitLabel, onSubmit, onDiscard }) 
       </div>
 
       <div className="flex flex-col-reverse gap-3 border-t border-slate-200 pt-6 sm:flex-row sm:items-center sm:justify-end">
-        <button type="button" onClick={onDiscard} className={buttonClasses("outline", "w-full sm:w-auto")}>
+        <button
+          type="button"
+          onClick={onDiscard}
+          className={buttonClasses("outline", "w-full sm:w-auto")}
+        >
           Discard
         </button>
-        <button type="submit" disabled={submitting} className={buttonClasses("primary", "w-full sm:w-auto")}>
+        <button
+          type="submit"
+          disabled={submitting}
+          className={buttonClasses("primary", "w-full sm:w-auto")}
+        >
           {submitting ? "Saving…" : submitLabel}
         </button>
       </div>
