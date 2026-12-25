@@ -1,60 +1,74 @@
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const NAME_REGEX = /^[\p{L}\s'-]+$/u;
-const PHONE_REGEX = /^\d{10}$/;
+const NAME_REGEX = /^[\p{L}\p{M}\s'-]+$/u;
+const PHONE_REGEX = /^\+?\d{7,15}$/;
 
-export function validateRegister(body) {
-  const { name, email, phone, password, confirm } = body ?? {};
-
-  // 1. Check required string types
-  if (typeof name !== "string" || typeof email !== "string" ||typeof phone !== "string" ||typeof password !== "string"
-  ) {
-    return "Name, email, phone and password are required";
-  }
-
-  // 2. Name checks (min 2 chars, letters/spaces/hyphens/apostrophes only)
+export function validateName(name) {
+  if (typeof name !== "string" || !name.trim()) return "Name is required";
   const cleanName = name.trim();
-  if (cleanName.length < 2) {
-    return "Name must be at least 2 characters";
-  }
-  if (cleanName.length > 60) {
-    return "Name must be at most 60 characters";
+  if (cleanName.length < 2 || cleanName.length > 60) {
+    return "Name must be 2 to 60 characters";
   }
   if (!NAME_REGEX.test(cleanName)) {
     return "Name cannot contain numbers or special symbols";
   }
+  return null;
+}
 
-  // 3. Email check
-  if (!EMAIL_REGEX.test(email.trim())) {
+export function validateEmail(email) {
+  if (typeof email !== "string" || !EMAIL_REGEX.test(email.trim())) {
     return "Email is not valid";
   }
+  return null;
+}
 
-  // 4. Phone check (exact 10 digits)
-  if (!PHONE_REGEX.test(phone.trim())) {
-    return "Phone number must be exactly 10 digits";
+export function validatePhone(phone) {
+  if (typeof phone !== "string" || !PHONE_REGEX.test(phone.trim())) {
+    return "Phone must be 7 to 15 digits";
   }
+  return null;
+}
 
-  // 5. Password length & complexity criteria
-  if (password.length < 8) {
-    return "Password must be at least 8 characters";
-  }
-  if (password.length > 72) {
-    return "Password must be at most 72 characters";
-  }
-  if (!/[A-Z]/.test(password)) {
-    return "Password must include at least one uppercase letter";
-  }
-  if (!/[a-z]/.test(password)) {
-    return "Password must include at least one lowercase letter";
-  }
-  if (!/\d/.test(password)) {
-    return "Password must include at least one number";
+export function validateRegister(body) {
+  const { name, email, password, confirm } = body ?? {};
+
+  const required = [name, email, password];
+  if (required.some((v) => typeof v !== "string" || !v.trim())) {
+    return "Name, email and password are required";
   }
 
-  // 6. Confirm password check (if sent in body)
+  const fieldError =
+    validateName(name) ||
+    validateEmail(email) ||
+    (body.phone ? validatePhone(body.phone) : null);
+  if (fieldError) {
+    return fieldError;
+  }
+
+  const passwordError = validatePassword(password);
+  if (passwordError) {
+    return passwordError;
+  }
   if (confirm !== undefined && confirm !== password) {
     return "Passwords do not match";
   }
 
+  return null;
+}
+
+export function validatePassword(password) {
+  if (typeof password !== "string") {
+    return "Password is required";
+  }
+  if (password.length < 8 || password.length > 72) {
+    return "Password must be 8 to 72 characters";
+  }
+  if (
+    !/[A-Z]/.test(password) ||
+    !/[a-z]/.test(password) ||
+    !/\d/.test(password)
+  ) {
+    return "Password must include an uppercase letter, a lowercase letter and a number";
+  }
   return null;
 }
 
