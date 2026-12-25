@@ -141,6 +141,9 @@ dist
 !.yarn/versions
 git-command.txt
 
+# Uploaded images
+uploads/
+
 # Vite files
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
