@@ -4,7 +4,8 @@ import SectionHeader from "../components/news/SectionHeader.jsx";
 import Photo from "../components/ui/Photo.jsx";
 import { Icon } from "../components/ui/icons.jsx";
 import { getCategory } from "../data/news";
-import { useStore } from "../store.js";import { formatDate } from "../lib/format.js";
+import { useStore } from "../store.js";
+import { formatDate } from "../lib/format.js";
 import { coverUrl } from "../lib/images.js";
 import { buttonClasses } from "../lib/styles.js";
 import NotFound from "./NotFound.jsx";
@@ -17,10 +18,14 @@ export default function Article() {
 
   if (!post) return <NotFound />;
 
-
   const category = getCategory(post.category);
-  const goBack = () => (window.history.length > 1 ? navigate(-1) : navigate(`/category/${post.category}`));
-  const related = published.filter((p) => p.category === post.category && p.id !== post.id).slice(0, 3);
+  const goBack = () =>
+    window.history.length > 1
+      ? navigate(-1)
+      : navigate(`/category/${post.category}`);
+  const related = published
+    .filter((p) => p.category === post.category && p.id !== post.id)
+    .slice(0, 3);
 
   return (
     <article className="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
@@ -39,7 +44,10 @@ export default function Article() {
 
       {/* Then the text */}
       <div className="mx-auto mt-8 max-w-3xl">
-        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm text-slate-500">
+        <nav
+          aria-label="Breadcrumb"
+          className="flex flex-wrap items-center gap-2 text-sm text-slate-500"
+        >
           <Link to="/" className="hover:text-ink">
             Home
           </Link>
@@ -49,13 +57,17 @@ export default function Article() {
           </Link>
         </nav>
 
-
         <header className="mt-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
               <CategoryBadge slug={post.category} />
             </div>
-            <Link to={`/posts/${post.id}/edit`} className={buttonClasses("outline", "px-4 py-2")}>Edit story</Link>
+            <Link
+              to={`/posts/${post.id}/edit`}
+              className={buttonClasses("outline", "px-4 py-2")}
+            >
+              Edit story
+            </Link>
           </div>
 
           <h1 className="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-ink sm:text-4xl lg:text-5xl">
@@ -71,7 +83,9 @@ export default function Article() {
           </div>
         </header>
 
-        <p className="mt-6 border-l-4 border-accent pl-5 text-xl leading-relaxed text-ink-soft">{post.summary}</p>
+        <p className="mt-6 border-l-4 border-accent pl-5 text-xl leading-relaxed text-ink-soft">
+          {post.summary}
+        </p>
 
         <div className="mt-8 space-y-6 text-base leading-relaxed text-slate-700 sm:text-lg">
           {post.body.map((paragraph, i) => (
@@ -82,7 +96,10 @@ export default function Article() {
         {post.tags.length > 0 && (
           <div className="mt-10 flex flex-wrap gap-2">
             {post.tags.map((tag) => (
-              <span key={tag} className="rounded-full bg-white px-3 py-1 text-xs font-medium text-ink-soft ring-1 ring-slate-200">
+              <span
+                key={tag}
+                className="rounded-full bg-white px-3 py-1 text-xs font-medium text-ink-soft ring-1 ring-slate-200"
+              >
                 #{tag}
               </span>
             ))}
@@ -105,7 +122,10 @@ export default function Article() {
 
       {related.length > 0 && (
         <section className="mt-16 border-t border-slate-200 pt-12 sm:mt-20">
-          <SectionHeader title={`More in ${category?.name}`} to={`/category/${post.category}`} />
+          <SectionHeader
+            title={`More in ${category?.name}`}
+            to={`/category/${post.category}`}
+          />
           <div className="grid gap-6 md:grid-cols-3">
             {related.map((p) => (
               <ArticleCard key={p.id} article={p} />
